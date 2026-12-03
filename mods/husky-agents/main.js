@@ -74,6 +74,8 @@ class Husky extends View {
       .cursor_pointer()
       .hover((s) => s.bg(t.hover))
       .on_click(() => run("agent.focus", { terminal: a.address }))
+      // 雙擊改名（同 tabs）：卡片標題是 tab_name，所以改的是所屬 tab；不帶 name 會跳出輸入框
+      .on_mouse_down("left", (e) => { if (e.click_count === 2) run("tab.rename", { id: a.tab }); })
       .relative()
       .child(image(spritePath(dog, state, now)).w(72).h(96).flex_none())
       .child(
